@@ -1,673 +1,852 @@
+import random
+
 # ============================================================
-# RECYCLEWISE JUNIOR
-# A Kid-Friendly Recycling Tutor
+# THINKCODE: STEM Intelligence Quiz
 # Created by: Kyan Ong
-#
 # Purpose:
-# This program helps younger children learn how to recycle
-# correctly. It uses a rule-based AI decision system with
-# a larger item database, simple questions and explanations.
+# A Python quiz that tests computational thinking, STEM logic,
+# debugging, robotics, AI ethics and engineering problem-solving.
 # ============================================================
 
-print(("============================================================"))
-print("RECYCLEWISE JUNIOR")
-print("A Kid-Friendly Recycling Tutor")
-print(("============================================================"))
-
-print("\nRecycleWise Junior helps children decide what to do with everyday items.")
-print("It explains whether an item should go into:")
-print("- Blue recycling bin")
-print("- General waste")
-print("- E-waste bin")
-print("- Donation / reuse")
-print("- Ask an adult")
-
-print("\nThis program uses rule-based AI.")
-print("That means it uses a knowledge database and simple decision rules.")
-
-# ============================================================
-# Knowledge Database
-# ============================================================
-
-items = {
-    # ---------------- BLUE BIN: PAPER ----------------
-    "newspaper": {
-        "category": "blue bin",
-        "reason": "Newspaper is paper and can usually be recycled if it is clean and dry.",
-        "tip": "Keep paper dry. Wet paper may not be suitable for recycling."
+questions = [
+    # ---------------- EASY QUESTIONS ----------------
+    {
+        "topic": "Python Logic",
+        "difficulty": "easy",
+        "question": "What will this code print?\n\nx = 3\nprint(x + 2)",
+        "options": ["A. 2", "B. 3", "C. 5", "D. 32"],
+        "answer": "C",
+        "hint": "The + symbol adds numbers when both values are integers.",
+        "explanation": "x is 3. 3 + 2 equals 5, so the program prints 5."
     },
-    "worksheet": {
-        "category": "blue bin",
-        "reason": "Worksheets are paper and can usually be recycled if they are clean and dry.",
-        "tip": "Remove plastic covers or food stains before recycling."
+    {
+        "topic": "Python Logic",
+        "difficulty": "easy",
+        "question": "Which Python data type is best for storing a list of quiz scores?",
+        "options": ["A. string", "B. list", "C. boolean", "D. integer"],
+        "answer": "B",
+        "hint": "You need something that can store multiple values.",
+        "explanation": "A list can store many values, such as [8, 9, 10]."
     },
-    "magazine": {
-        "category": "blue bin",
-        "reason": "Magazines are paper-based and can usually go into the blue recycling bin.",
-        "tip": "Do not recycle magazines if they are wet or oily."
+    {
+        "topic": "Algorithms",
+        "difficulty": "easy",
+        "question": "What is an algorithm?",
+        "options": ["A. A computer program", "B. A step-by-step method to solve a problem", "C. A set of random instructions", "D. A hardware component"],
+        "answer": "B",
+        "hint": "Think of a recipe or instructions.",
+        "explanation": "An algorithm is a clear sequence of steps used to solve a problem."
     },
-    "cardboard": {
-        "category": "blue bin",
-        "reason": "Cardboard can usually be recycled if it is clean and dry.",
-        "tip": "Flatten cardboard boxes before recycling."
+    {
+        "topic": "Robotics",
+        "difficulty": "easy",
+        "question": "Which component helps a robot detect light?",
+        "options": ["A. Ultrasonic sensor", "B. Light sensor", "C. Servo motor", "D. Battery pack"],
+        "answer": "B",
+        "hint": "It senses brightness.",
+        "explanation": "A light sensor measures the amount of light in the environment."
     },
-    "cardboard box": {
-        "category": "blue bin",
-        "reason": "Cardboard boxes can usually be recycled if they are clean and dry.",
-        "tip": "Flatten the box to save space in the recycling bin."
+    {
+        "topic": "Engineering",
+        "difficulty": "easy",
+        "question": "Why do engineers test prototypes?",
+        "options": ["A. To reduce development time by skipping testing", "B. To compare different design ideas under realistic conditions", "C. To satisfy customers before selling", "D. To increase manufacturing speed"],
+        "answer": "B",
+        "hint": "Testing helps improve designs.",
+        "explanation": "Prototyping allows engineers to identify weaknesses before final production."
     },
-    "envelope": {
-        "category": "blue bin",
-        "reason": "Paper envelopes can usually be recycled.",
-        "tip": "Remove plastic windows if possible."
+    {
+        "topic": "AI Ethics",
+        "difficulty": "easy",
+        "question": "Why should AI systems be tested with different types of users?",
+        "options": ["A. To evaluate fairness across different groups", "B. To reduce processing time", "C. To increase memory usage", "D. To remove personal data"],
+        "answer": "A",
+        "hint": "AI should work fairly for different people.",
+        "explanation": "Testing with diverse users helps reduce bias and improve fairness."
     },
-    "paper bag": {
-        "category": "blue bin",
-        "reason": "Paper bags can usually be recycled if they are clean.",
-        "tip": "If the paper bag has food stains, do not recycle it."
+    {
+        "topic": "3D Modelling",
+        "difficulty": "easy",
+        "question": "In 3D modelling, what does 'scale' usually mean?",
+        "options": ["A. Rotating the object", "B. Changing the size of an object", "C. Mirroring the object", "D. Grouping several objects"],
+        "answer": "B",
+        "hint": "Think about making something bigger or smaller.",
+        "explanation": "Scaling changes the size of a 3D object."
     },
-
-    # ---------------- BLUE BIN: PLASTIC ----------------
-    "plastic bottle": {
-        "category": "blue bin",
-        "reason": "Plastic bottles can usually be recycled if they are empty, clean and dry.",
-        "tip": "Empty the bottle and rinse it before recycling."
+    {
+        "topic": "Python Logic",
+        "difficulty": "easy",
+        "question": "Which symbol is used for equality comparison in Python?",
+        "options": ["A. =", "B. ==", "C. !", "D. =>"],
+        "answer": "B",
+        "hint": "One symbol assigns. Two symbols compare.",
+        "explanation": "In Python, '=' assigns a value, while '==' checks whether two values are equal."
     },
-    "water bottle": {
-        "category": "blue bin",
-        "reason": "Plastic water bottles can usually be recycled if they are empty.",
-        "tip": "Empty leftover water before recycling."
+    {
+        "topic": "Robotics",
+        "difficulty": "easy",
+        "question": "A robot moves forward when both wheels turn in the same direction. What happens if the wheels turn in opposite directions?",
+        "options": ["A. It may spin or turn", "B. It floats", "C. It stops forever", "D. It becomes heavier"],
+        "answer": "A",
+        "hint": "Think of left and right wheels pushing in different directions.",
+        "explanation": "When wheels rotate in opposite directions, the robot often turns or spins."
     },
-    "detergent bottle": {
-        "category": "blue bin",
-        "reason": "Detergent bottles are usually recyclable plastic if rinsed properly.",
-        "tip": "Rinse and dry it before placing it in the blue bin."
-    },
-    "shampoo bottle": {
-        "category": "blue bin",
-        "reason": "Shampoo bottles can usually be recycled if they are empty and clean.",
-        "tip": "Rinse away leftover shampoo."
-    },
-    "milk bottle": {
-        "category": "clean first",
-        "reason": "Milk bottles may be recyclable, but milk residue can cause contamination.",
-        "tip": "Rinse and dry before recycling."
-    },
-    "yoghurt cup": {
-        "category": "clean first",
-        "reason": "Yoghurt cups often contain food residue.",
-        "tip": "Rinse and dry before recycling. If too dirty, throw it away."
-    },
-    "bubble tea cup": {
-        "category": "clean first",
-        "reason": "Bubble tea cups often contain drink, sugar or toppings.",
-        "tip": "Empty, rinse and dry the cup before recycling."
-    },
-    "takeaway container": {
-        "category": "clean first",
-        "reason": "Takeaway containers are often oily or stained with food.",
-        "tip": "If it cannot be cleaned, throw it into general waste."
+    {
+        "topic": "Computational Thinking",
+        "difficulty": "easy",
+        "question": "Breaking a big problem into smaller parts is called:",
+        "options": ["A. Decoration", "B. Decomposition", "C. Downloading", "D. Duplication"],
+        "answer": "B",
+        "hint": "The word begins with 'de'.",
+        "explanation": "Decomposition means breaking a complex problem into smaller, manageable parts."
     },
 
-    # ---------------- BLUE BIN: METAL ----------------
-    "drink can": {
-        "category": "blue bin",
-        "reason": "Drink cans are metal and can usually be recycled.",
-        "tip": "Empty the can before recycling."
+    # ---------------- MEDIUM QUESTIONS ----------------
+    {
+        "topic": "Python Logic",
+        "difficulty": "medium",
+        "question": "What will this code print?\n\nscore = 0\nfor i in range(4):\n    score = score + i\nprint(score)",
+        "options": ["A. 4", "B. 5", "C. 6", "D. 10"],
+        "answer": "C",
+        "hint": "range(4) gives 0, 1, 2, 3.",
+        "explanation": "The loop adds 0 + 1 + 2 + 3, which equals 6."
     },
-    "soft drink can": {
-        "category": "blue bin",
-        "reason": "Soft drink cans are usually recyclable metal.",
-        "tip": "Empty leftover drink first."
+    {
+        "topic": "Debugging",
+        "difficulty": "medium",
+        "question": "What is wrong with this code?\n\nif x = 5:\n    print('Yes')",
+        "options": ["A. x should be uppercase", "B. = should be ==", "C. print cannot be used", "D. 5 is not allowed"],
+        "answer": "B",
+        "hint": "One equals sign assigns. Two equals signs compare.",
+        "explanation": "The condition should use '==' because it is comparing x with 5."
     },
-    "food can": {
-        "category": "clean first",
-        "reason": "Food cans are metal, but leftover food can contaminate recyclables.",
-        "tip": "Rinse the can before recycling."
+    {
+        "topic": "Algorithms",
+        "difficulty": "medium",
+        "question": "Why is binary search faster than checking every item one by one?",
+        "options": ["A. It guesses randomly", "B. It removes half the search space each step", "C. It checks every answer twice", "D. It only works on images"],
+        "answer": "B",
+        "hint": "Binary search keeps dividing the problem.",
+        "explanation": "Binary search repeatedly halves the search space, making it efficient for sorted data."
     },
-    "aluminium tray": {
-        "category": "clean first",
-        "reason": "Aluminium trays can be recycled if they are not oily or covered with food.",
-        "tip": "Clean it first. If oily, place it in general waste."
+    {
+        "topic": "Robotics",
+        "difficulty": "medium",
+        "question": "A line-following robot keeps drifting left. What is a likely first step?",
+        "options": ["A. Ignore the sensor data", "B. Check sensor calibration and wheel speed balance", "C. Remove the battery", "D. Make the robot heavier"],
+        "answer": "B",
+        "hint": "Think about sensors and motor balance.",
+        "explanation": "Drifting may be caused by unequal motor speeds or incorrect sensor readings."
     },
-
-    # ---------------- BLUE BIN: GLASS ----------------
-    "glass bottle": {
-        "category": "blue bin",
-        "reason": "Glass bottles can usually be recycled if they are empty and clean.",
-        "tip": "Handle carefully and do not recycle broken glass without adult help."
+    {
+        "topic": "AI Ethics",
+        "difficulty": "medium",
+        "question": "An AI model performs well in testing but poorly with real users. What might be the problem?",
+        "options": ["A. The test data may not represent real-world data", "B. The AI has too many colours", "C. The keyboard is too small", "D. The internet is always wrong"],
+        "answer": "A",
+        "hint": "Training and testing data must reflect real use cases.",
+        "explanation": "If test data is not representative, the AI may not generalise well to real users."
     },
-    "glass jar": {
-        "category": "blue bin",
-        "reason": "Glass jars can usually be recycled if clean and dry.",
-        "tip": "Rinse away leftover sauce or jam."
+    {
+        "topic": "Engineering",
+        "difficulty": "medium",
+        "question": "Why might a bridge design use triangles in its structure?",
+        "options": ["A. Triangles are decorative only", "B. Triangles distribute forces and improve stability", "C. Triangles make bridges float", "D. Triangles remove gravity"],
+        "answer": "B",
+        "hint": "Triangles are strong shapes in structures.",
+        "explanation": "Triangles help distribute forces and prevent deformation, making structures more stable."
     },
-    "jam jar": {
-        "category": "clean first",
-        "reason": "Jam jars are glass, but sticky food residue should be cleaned first.",
-        "tip": "Rinse and dry before recycling."
+    {
+        "topic": "Python Logic",
+        "difficulty": "medium",
+        "question": "What will this code print?\n\nnumbers = [2, 4, 6]\nprint(numbers[1])",
+        "options": ["A. 2", "B. 4", "C. 6", "D. 1"],
+        "answer": "B",
+        "hint": "Python list indexing starts at 0.",
+        "explanation": "numbers[0] is 2, numbers[1] is 4, and numbers[2] is 6."
     },
-
-    # ---------------- GENERAL WASTE ----------------
-    "tissue": {
-        "category": "general waste",
-        "reason": "Used tissue is usually dirty and should not go into the recycling bin.",
-        "tip": "Put used tissue into general waste."
+    {
+        "topic": "Computational Thinking",
+        "difficulty": "medium",
+        "question": "A student creates a flowchart before coding. What skill is being used?",
+        "options": ["A. Planning an algorithm", "B. Guessing answers", "C. Avoiding logic", "D. Random drawing"],
+        "answer": "A",
+        "hint": "A flowchart shows steps before writing code.",
+        "explanation": "Flowcharts help programmers plan algorithms clearly before coding."
     },
-    "wet tissue": {
-        "category": "general waste",
-        "reason": "Wet tissue is not suitable for the blue recycling bin.",
-        "tip": "Throw it into general waste."
+    {
+        "topic": "3D Modelling",
+        "difficulty": "medium",
+        "question": "Why is it useful to design a 3D model before building a physical prototype?",
+        "options": ["A. It allows testing and visualising ideas before using materials", "B. It guarantees the final product cannot fail", "C. It removes the need for engineering", "D. It makes the computer heavier"],
+        "answer": "A",
+        "hint": "Digital models help test ideas early.",
+        "explanation": "3D modelling lets designers visualise, adjust and test ideas before physical production."
     },
-    "straw": {
-        "category": "general waste",
-        "reason": "Plastic straws are small and difficult to recycle properly.",
-        "tip": "Reduce use of disposable straws where possible."
-    },
-    "plastic straw": {
-        "category": "general waste",
-        "reason": "Plastic straws are usually not placed in the blue recycling bin.",
-        "tip": "Use reusable straws if possible."
-    },
-    "styrofoam": {
-        "category": "general waste",
-        "reason": "Styrofoam is not accepted in many recycling systems.",
-        "tip": "Throw it into general waste."
-    },
-    "food waste": {
-        "category": "general waste",
-        "reason": "Food waste contaminates recyclables.",
-        "tip": "Food waste should never go into the blue recycling bin."
-    },
-    "mask": {
-        "category": "general waste",
-        "reason": "Used masks are hygiene waste and should not be recycled.",
-        "tip": "Throw used masks into general waste."
-    },
-    "diaper": {
-        "category": "general waste",
-        "reason": "Diapers are hygiene waste and cannot be recycled in the blue bin.",
-        "tip": "Throw diapers into general waste."
-    },
-    "paper cup": {
-        "category": "general waste",
-        "reason": "Many paper cups have plastic lining and may contain drink residue.",
-        "tip": "Unless clearly accepted, throw it into general waste."
-    },
-    "pizza box": {
-        "category": "general waste",
-        "reason": "Pizza boxes are often oily and food-stained.",
-        "tip": "If the box is clean, recycle the clean parts only. Oily parts go to general waste."
-    },
-
-    # ---------------- E-WASTE ----------------
-    "laptop": {
-        "category": "e-waste",
-        "reason": "A laptop is electronic waste and should not go into the blue bin.",
-        "tip": "Ask an adult to bring it to an e-waste collection point."
-    },
-    "calculator": {
-        "category": "e-waste",
-        "reason": "Calculators are electronic waste and should not be recycled in the blue bin.",
-        "tip": "Ask an adult to bring it to an e-waste collection point."
-    },
-    "phone": {
-        "category": "e-waste",
-        "reason": "Phones contain electronic parts and batteries.",
-        "tip": "Use an e-waste collection point."
-    },
-    "mobile phone": {
-        "category": "e-waste",
-        "reason": "Mobile phones are e-waste.",
-        "tip": "Do not place phones in the blue recycling bin."
-    },
-    "charger": {
-        "category": "e-waste",
-        "reason": "Chargers are electronic accessories.",
-        "tip": "Bring chargers to e-waste collection."
-    },
-    "wire": {
-        "category": "e-waste",
-        "reason": "Wires and cables are electronic accessories and should not go into the blue bin.",
-        "tip": "Ask an adult to dispose of them at an e-waste point."
-    },
-    "wires": {
-        "category": "e-waste",
-        "reason": "Wires are electronic accessories and should not go into the blue bin.",
-        "tip": "Ask an adult to bring them to an e-waste collection point."
-    },
-    "cable": {
-        "category": "e-waste",
-        "reason": "Cables are e-waste accessories.",
-        "tip": "Do not throw cables into the blue bin."
-    },
-    "battery": {
-        "category": "dangerous e-waste",
-        "reason": "Batteries can be dangerous if thrown into the wrong bin.",
-        "tip": "Ask an adult to bring batteries to a proper battery or e-waste collection point."
-    },
-    "power bank": {
-        "category": "dangerous e-waste",
-        "reason": "Power banks contain batteries and can be a fire risk if thrown away wrongly.",
-        "tip": "Ask an adult to bring it to an e-waste collection point."
-    },
-    "keyboard": {
-        "category": "e-waste",
-        "reason": "Keyboards are electronic accessories.",
-        "tip": "Use e-waste collection."
-    },
-    "mouse": {
-        "category": "e-waste",
-        "reason": "A computer mouse is an electronic accessory.",
-        "tip": "Use e-waste collection."
-    },
-    "earphones": {
-        "category": "e-waste",
-        "reason": "Earphones contain electronic parts.",
-        "tip": "Use e-waste collection if available."
+    {
+        "topic": "Python Logic",
+        "difficulty": "medium",
+        "question": "Which Python structure is best for storing a question together with its answer, hint and explanation?",
+        "options": ["A. dictionary", "B. integer", "C. boolean", "D. single character"],
+        "answer": "A",
+        "hint": "It stores information using key-value pairs.",
+        "explanation": "A dictionary stores related data using keys such as 'question', 'answer' and 'hint'."
     },
 
-    # ---------------- DONATE / REUSE ----------------
-    "clothes": {
-        "category": "donate",
-        "reason": "Clothes should not go into the blue bin.",
-        "tip": "If they are clean and usable, donate or reuse them."
+    # ---------------- HARD QUESTIONS ----------------
+    {
+        "topic": "Python Logic",
+        "difficulty": "hard",
+        "question": "What will this code print?\n\nx = 2\nfor i in range(3):\n    x = x * 2\nprint(x)",
+        "options": ["A. 6", "B. 8", "C. 12", "D. 16"],
+        "answer": "D",
+        "hint": "Start with 2 and double it three times.",
+        "explanation": "x starts at 2. It becomes 4, then 8, then 16."
     },
-    "shoes": {
-        "category": "donate",
-        "reason": "Shoes are not for the blue recycling bin.",
-        "tip": "Donate if they are still usable."
+    {
+        "topic": "Algorithms",
+        "difficulty": "hard",
+        "question": "Why is sorting data before searching sometimes useful?",
+        "options": ["A. Linear search becomes impossible", "B. Sorting reduces memory usage", "C. It allows faster search methods such as binary search", "D. It guarantees every search is successful"],
+        "answer": "C",
+        "hint": "Some search algorithms require ordered data.",
+        "explanation": "Binary search only works on sorted data, but it can search much faster than linear search."
     },
-    "school bag": {
-        "category": "donate",
-        "reason": "A school bag can often be reused.",
-        "tip": "Donate it if it is still in good condition."
+    {
+        "topic": "Debugging",
+        "difficulty": "hard",
+        "question": "A program gives the correct answer for small inputs but becomes very slow for large inputs. What should the programmer consider?",
+        "options": ["A. Screen resolution", "B. Algorithm efficiency", "C. Keyboard layout", "D. Variable names"],
+        "answer": "B",
+        "hint": "Think about how the number of steps grows.",
+        "explanation": "Algorithm efficiency matters because some solutions become too slow as input size increases."
     },
-    "toy": {
-        "category": "donate",
-        "reason": "Toys should not go into the blue bin.",
-        "tip": "If the toy still works, donate or give it to someone else."
+    {
+        "topic": "Robotics",
+        "difficulty": "hard",
+        "question": "A robot arm overshoots its target position. What concept is most relevant?",
+        "options": ["A. Motor colour", "B. Feedback control", "C. Battery label", "D. File compression"],
+        "answer": "B",
+        "hint": "The robot needs to compare its actual position with the target.",
+        "explanation": "Feedback control allows a robot to adjust movement based on sensor readings."
     },
-    "book": {
-        "category": "donate",
-        "reason": "Books can often be reused or donated.",
-        "tip": "Donate readable books. Recycle only if they are not usable and are clean paper."
+    {
+        "topic": "AI Ethics",
+        "difficulty": "hard",
+        "question": "Why is explainability important in AI systems used for serious decisions?",
+        "options": ["A. It removes all human responsibility", "B. Users need to understand why the AI made a recommendation", "C. It guarantees accuracy", "D. It prevents bias automatically"],
+        "answer": "B",
+        "hint": "Important decisions need accountability.",
+        "explanation": "Explainability helps humans evaluate, trust and challenge AI decisions when necessary."
+    },
+    {
+        "topic": "Engineering",
+        "difficulty": "hard",
+        "question": "A device works in the lab but fails outdoors. What engineering issue does this suggest?",
+        "options": ["A. The software is too short", "B. The design may not have been tested under real operating conditions", "C. The batteries are always faulty", "D. The casing is the wrong colour"],
+        "answer": "B",
+        "hint": "Real-world conditions can differ from controlled tests.",
+        "explanation": "Engineering solutions must be tested in realistic environments to check reliability."
+    },
+    {
+        "topic": "Computational Thinking",
+        "difficulty": "hard",
+        "question": "A programmer notices the same block of code repeated many times. What is a better design?",
+        "options": ["A. Copy the code into another file", "B. Repeat the code in every place", "C. Use a function", "D. Replace it with comments"],
+        "answer": "C",
+        "hint": "Functions help reduce repetition.",
+        "explanation": "Functions make code cleaner, reusable and easier to maintain."
+    },
+    {
+        "topic": "Python Logic",
+        "difficulty": "hard",
+        "question": "What does this condition mean?\n\nif score >= 80 and time_left > 0:",
+        "options": ["A. Both conditions must be true", "B. Only score matters", "C. Only time_left matters", "D. Both conditions must be false"],
+        "answer": "A",
+        "hint": "The word 'and' is important.",
+        "explanation": "The condition runs only if score is at least 80 and time_left is greater than 0."
+    },
+    {
+        "topic": "Data Science",
+        "difficulty": "hard",
+        "question": "Why can an average be misleading?",
+        "options": ["A. Extreme values can distort it", "B. It is always impossible to calculate", "C. It cannot use numbers", "D. It ignores all data"],
+        "answer": "A",
+        "hint": "Think about one very large or very small value.",
+        "explanation": "Outliers can pull the average up or down, making it less representative."
+    },
+    {
+        "topic": "AI Ethics",
+        "difficulty": "hard",
+        "question": "A facial recognition system works better for some groups than others. What should developers investigate?",
+        "options": ["A. Bias in training data and testing methods", "B. The colour of the monitor", "C. Whether the computer is new", "D. The length of the file name"],
+        "answer": "A",
+        "hint": "Unequal performance often comes from unequal data.",
+        "explanation": "Bias can occur when training data does not represent different groups fairly."
     },
 
-    # ---------------- ASK ADULT / SPECIAL ----------------
-    "medicine": {
-        "category": "ask adult",
-        "reason": "Medicine should not be thrown away carelessly.",
-        "tip": "Ask an adult or pharmacist how to dispose of it safely."
+    # ---------------- ADDITIONAL 30 QUESTIONS ----------------
+    {
+        "topic": "Python Logic",
+        "difficulty": "easy",
+        "question": "Which keyword is used to repeat a block of code a known number of times?",
+        "options": ["A. for", "B. stop", "C. again", "D. repeatnow"],
+        "answer": "A",
+        "hint": "It is commonly used with range().",
+        "explanation": "A for loop repeats code for each item in a sequence."
     },
-    "paint can": {
-        "category": "ask adult",
-        "reason": "Paint cans may contain chemicals.",
-        "tip": "Ask an adult for safe disposal."
+    {
+        "topic": "Python Logic",
+        "difficulty": "medium",
+        "question": "What will this code print?\n\nname = 'STEM'\nprint(name[0])",
+        "options": ["A. S", "B. T", "C. E", "D. M"],
+        "answer": "A",
+        "hint": "Index 0 means the first character.",
+        "explanation": "In Python, strings start at index 0, so name[0] is 'S'."
     },
-    "aerosol can": {
-        "category": "ask adult",
-        "reason": "Aerosol cans can be dangerous if not empty.",
-        "tip": "Ask an adult before disposal."
+    {
+        "topic": "Debugging",
+        "difficulty": "medium",
+        "question": "A SyntaxError usually means:",
+        "options": ["A. Python cannot understand the structure of the code", "B. The answer is too intelligent", "C. The computer is out of battery", "D. The internet is slow"],
+        "answer": "A",
+        "hint": "Syntax is about the rules of writing code.",
+        "explanation": "A SyntaxError happens when code breaks Python's grammar rules."
     },
-    "broken glass": {
-        "category": "ask adult",
-        "reason": "Broken glass can injure cleaners and recycling workers.",
-        "tip": "Ask an adult to wrap and dispose of it safely."
+    {
+        "topic": "Algorithms",
+        "difficulty": "easy",
+        "question": "Which is the best first step when solving a coding problem?",
+        "options": ["A. Understand the problem clearly", "B. Type random code", "C. Copy the longest program", "D. Ignore the input"],
+        "answer": "A",
+        "hint": "Good solutions start with understanding.",
+        "explanation": "Understanding the problem prevents mistakes and helps plan the algorithm."
     },
-    "mirror": {
-        "category": "general waste",
-        "reason": "Mirrors are usually not accepted as normal glass recycling.",
-        "tip": "Dispose carefully as general waste."
+    {
+        "topic": "Robotics",
+        "difficulty": "medium",
+        "question": "Why do robots use sensors?",
+        "options": ["A. To collect information from the environment", "B. To become invisible", "C. To remove the need for code", "D. To make metal stronger"],
+        "answer": "A",
+        "hint": "Sensors help robots detect things.",
+        "explanation": "Sensors allow robots to respond to light, distance, touch, sound or movement."
     },
-    "ceramic plate": {
-        "category": "general waste",
-        "reason": "Ceramic is not the same as recyclable glass.",
-        "tip": "Dispose carefully as general waste."
+    {
+        "topic": "Engineering",
+        "difficulty": "medium",
+        "question": "What is a trade-off in engineering?",
+        "options": ["A. Choosing between competing priorities", "B. Making everything perfect", "C. Avoiding testing", "D. Removing all constraints"],
+        "answer": "A",
+        "hint": "For example, lighter materials may be weaker.",
+        "explanation": "Engineering often involves balancing cost, strength, weight, speed and safety."
+    },
+    {
+        "topic": "Data Science",
+        "difficulty": "medium",
+        "question": "Why is data cleaning important?",
+        "options": ["A. Dirty or incorrect data can lead to wrong conclusions", "B. It changes numbers into pictures", "C. It deletes all useful data", "D. It makes the screen brighter"],
+        "answer": "A",
+        "hint": "Bad input can lead to bad output.",
+        "explanation": "Data cleaning improves reliability by fixing errors, missing values and inconsistencies."
+    },
+    {
+        "topic": "AI Ethics",
+        "difficulty": "medium",
+        "question": "What does privacy mean in technology?",
+        "options": ["A. Protecting personal information", "B. Sharing all data publicly", "C. Making passwords easy", "D. Removing security"],
+        "answer": "A",
+        "hint": "Think about personal data.",
+        "explanation": "Privacy means keeping personal information safe and used responsibly."
+    },
+    {
+        "topic": "3D Modelling",
+        "difficulty": "hard",
+        "question": "Why might a designer use iteration in 3D modelling?",
+        "options": ["A. To repeatedly improve the model based on testing or feedback", "B. To avoid improving the design", "C. To make only one version forever", "D. To remove creativity"],
+        "answer": "A",
+        "hint": "Iteration means improving through repeated versions.",
+        "explanation": "Iterative design helps improve function, appearance and usability."
+    },
+    {
+        "topic": "Computational Thinking",
+        "difficulty": "hard",
+        "question": "Pattern recognition helps programmers because:",
+        "options": ["A. Similar problems may have similar solutions", "B. It removes the need for logic", "C. It only works in art", "D. It prevents all bugs"],
+        "answer": "A",
+        "hint": "Recognising patterns helps reuse strategies.",
+        "explanation": "Pattern recognition helps programmers apply known solution methods to new problems."
+    },
+    {
+        "topic": "Python Logic",
+        "difficulty": "medium",
+        "question": "What is the value of result?\n\nresult = 10 % 3",
+        "options": ["A. 1", "B. 3", "C. 0", "D. 10"],
+        "answer": "A",
+        "hint": "% gives the remainder.",
+        "explanation": "10 divided by 3 leaves a remainder of 1."
+    },
+    {
+        "topic": "Python Logic",
+        "difficulty": "hard",
+        "question": "Why are dictionaries useful in this quiz program?",
+        "options": ["A. They store related question details using keys", "B. They make questions disappear", "C. They only store colours", "D. They prevent user input"],
+        "answer": "A",
+        "hint": "Each question has topic, difficulty, hint and explanation.",
+        "explanation": "Dictionaries organise related information clearly using key-value pairs."
+    },
+    {
+        "topic": "Debugging",
+        "difficulty": "hard",
+        "question": "A logic error is difficult because:",
+        "options": ["A. The program may run but produce the wrong result", "B. The program always refuses to start", "C. The keyboard breaks", "D. Python deletes the file"],
+        "answer": "A",
+        "hint": "The code can run, but the thinking may be wrong.",
+        "explanation": "Logic errors are hard because the syntax is valid but the algorithm is incorrect."
+    },
+    {
+        "topic": "Algorithms",
+        "difficulty": "hard",
+        "question": "Which solution is usually better for repeated calculations?",
+        "options": ["A. A loop or function", "B. Typing every calculation separately", "C. Guessing", "D. Restarting Python"],
+        "answer": "A",
+        "hint": "Reusable structures reduce repetition.",
+        "explanation": "Loops and functions make repeated calculations more efficient and maintainable."
+    },
+    {
+        "topic": "Robotics",
+        "difficulty": "hard",
+        "question": "Why might a robot need both sensors and actuators?",
+        "options": ["A. Sensors detect information; actuators create movement", "B. Both only store text", "C. Sensors make sound; actuators make passwords", "D. Neither is useful"],
+        "answer": "A",
+        "hint": "One senses, one acts.",
+        "explanation": "Sensors collect input while actuators such as motors produce physical action."
+    },
+    {
+        "topic": "Engineering",
+        "difficulty": "easy",
+        "question": "Which is most important when designing a medical robot?",
+        "options": ["A. Safety and reliability", "B. Bright colours only", "C. Random movement", "D. Maximum noise"],
+        "answer": "A",
+        "hint": "Medical tools affect people directly.",
+        "explanation": "Safety and reliability are critical when technology is used in healthcare."
+    },
+    {
+        "topic": "Data Science",
+        "difficulty": "easy",
+        "question": "What is data?",
+        "options": ["A. Information that can be collected and analysed", "B. A type of robot wheel", "C. A Python error only", "D. A computer cable"],
+        "answer": "A",
+        "hint": "Data can be numbers, text or observations.",
+        "explanation": "Data is information that can be used for analysis and decision-making."
+    },
+    {
+        "topic": "AI Ethics",
+        "difficulty": "easy",
+        "question": "Should humans still check important AI decisions?",
+        "options": ["A. Yes", "B. No, AI is always perfect", "C. Only on Fridays", "D. Only if the computer is old"],
+        "answer": "A",
+        "hint": "AI can make mistakes.",
+        "explanation": "Human oversight is important because AI systems can be biased or incorrect."
+    },
+    {
+        "topic": "3D Modelling",
+        "difficulty": "medium",
+        "question": "What is a prototype?",
+        "options": ["A. An early model used for testing", "B. A finished perfect product", "C. A broken computer", "D. A password"],
+        "answer": "A",
+        "hint": "It is built before the final version.",
+        "explanation": "A prototype is an early version used to test and improve a design."
+    },
+    {
+        "topic": "Computational Thinking",
+        "difficulty": "medium",
+        "question": "Abstraction means:",
+        "options": ["A. Focusing on important details and ignoring unnecessary ones", "B. Adding every detail possible", "C. Refusing to simplify", "D. Drawing only circles"],
+        "answer": "A",
+        "hint": "It helps simplify complex problems.",
+        "explanation": "Abstraction helps programmers focus on essential features of a problem."
+    },
+    {
+        "topic": "Python Logic",
+        "difficulty": "medium",
+        "question": "What will this code print?\n\nx = 7\nif x > 5:\n    print('High')\nelse:\n    print('Low')",
+        "options": ["A. High", "B. Low", "C. 7", "D. Error"],
+        "answer": "A",
+        "hint": "7 is greater than 5.",
+        "explanation": "Since x > 5 is true, the program prints 'High'."
+    },
+    {
+        "topic": "Python Logic",
+        "difficulty": "hard",
+        "question": "What is the output?\n\nitems = ['a', 'b', 'c']\nprint(len(items))",
+        "options": ["A. 2", "B. 3", "C. c", "D. items"],
+        "answer": "B",
+        "hint": "len() counts how many items are inside.",
+        "explanation": "There are three items in the list: 'a', 'b' and 'c'."
+    },
+    {
+        "topic": "Debugging",
+        "difficulty": "medium",
+        "question": "Why is testing with only one example risky?",
+        "options": ["A. The program may fail for other inputs", "B. It guarantees correctness", "C. It removes all bugs", "D. It makes code shorter"],
+        "answer": "A",
+        "hint": "One test case is not enough.",
+        "explanation": "Programs should be tested with different cases, including edge cases."
+    },
+    {
+        "topic": "Algorithms",
+        "difficulty": "medium",
+        "question": "What is an edge case?",
+        "options": ["A. An unusual input that may reveal a problem", "B. A sharp corner of a monitor", "C. A type of robot arm", "D. A deleted answer"],
+        "answer": "A",
+        "hint": "It tests the limits of the program.",
+        "explanation": "Edge cases help check whether a program works under unusual or extreme conditions."
+    },
+    {
+        "topic": "Robotics",
+        "difficulty": "medium",
+        "question": "A robot vacuum detects an obstacle. What should its program likely do next?",
+        "options": ["A. Change direction or stop safely", "B. Speed up blindly", "C. Ignore the obstacle", "D. Delete its sensors"],
+        "answer": "A",
+        "hint": "Safety matters when obstacles are detected.",
+        "explanation": "Robots should use sensor input to make safe decisions."
+    },
+    {
+        "topic": "Engineering",
+        "difficulty": "hard",
+        "question": "Why is failure useful in engineering?",
+        "options": ["A. It gives information for improving the design", "B. It means the project must end", "C. It proves science is useless", "D. It should always be hidden"],
+        "answer": "A",
+        "hint": "Failure can teach what needs to change.",
+        "explanation": "Engineers learn from failure by identifying weaknesses and improving the design."
+    },
+    {
+        "topic": "Data Science",
+        "difficulty": "hard",
+        "question": "Correlation does not always mean causation. What does this mean?",
+        "options": ["A. Two things may be related without one directly causing the other", "B. Data is always wrong", "C. Graphs cannot be used", "D. Numbers cannot show patterns"],
+        "answer": "A",
+        "hint": "A relationship does not always prove cause.",
+        "explanation": "Two variables can move together due to coincidence or another hidden factor."
+    },
+    {
+        "topic": "AI Ethics",
+        "difficulty": "hard",
+        "question": "Why should AI developers document how a model was trained?",
+        "options": ["A. To improve transparency, accountability and future review", "B. To make the file longer only", "C. To hide the process", "D. To prevent testing"],
+        "answer": "A",
+        "hint": "Documentation helps others understand and evaluate the system.",
+        "explanation": "Clear documentation supports responsible AI development and review."
+    },
+    {
+        "topic": "3D Modelling",
+        "difficulty": "easy",
+        "question": "Which view is useful for seeing a 3D object from above?",
+        "options": ["A. Top view", "B. Password view", "C. Sound view", "D. Random view"],
+        "answer": "A",
+        "hint": "It is the view from the top.",
+        "explanation": "Top view helps designers understand the layout from above."
+    },
+    {
+        "topic": "Computational Thinking",
+        "difficulty": "easy",
+        "question": "Why do programmers use comments?",
+        "options": ["A. To explain what the code does", "B. To make Python ignore the whole program", "C. To slow the computer", "D. To change the screen colour"],
+        "answer": "A",
+        "hint": "Comments help humans understand code.",
+        "explanation": "Comments are notes that explain code and make programs easier to understand."
     }
-}
-
-# ============================================================
-# Statistics
-# ============================================================
-
-items_checked = 0
-blue_bin_count = 0
-clean_first_count = 0
-general_waste_count = 0
-ewaste_count = 0
-donate_count = 0
-ask_adult_count = 0
-unknown_count = 0
-eco_score = 0
+]
 
 # ============================================================
 # Helper Functions
 # ============================================================
 
-def ask_yes_no(question):
-    while True:
-        answer = input(question + " (yes/no): ").lower().strip()
-
-        if answer == "yes" or answer == "y":
-            return True
-        elif answer == "no" or answer == "n":
-            return False
-        else:
-            print("Please answer yes or no.")
-
-
-def print_box(title):
+def print_header(score, streak, question_number, total_questions):
     print("\n" + "=" * 60)
-    print(title)
+    print("THINKCODE: bSTEM INTELLIGENCE QUIZ")
+    print("Question:", str(question_number) + "/" + str(total_questions),
+          "| Score:", score,
+          "| Streak:", streak)
     print("=" * 60)
 
 
-def show_decision(decision, reason, tip, points):
-    global eco_score
-
-    eco_score += points
-
-    print("\n------------------------------------------------------------")
-    print("RECYCLEWISE JUNIOR SAYS:")
-    print("------------------------------------------------------------")
-    print("Decision:", decision)
-    print("\nWhy?")
-    print(reason)
-    print("\nWhat should you do?")
-    print(tip)
-    print("\nEco Points Earned:", points)
-    print("Total Eco Score:", eco_score)
-    print("------------------------------------------------------------")
-
-
-def give_fun_fact(category):
-    print("\nDid you know?")
-
-    if category == "blue bin":
-        print("Recycling works best when items are clean and dry.")
-    elif category == "clean first":
-        print("Food and drink left inside containers can dirty other recyclables.")
-    elif category == "general waste":
-        print("Not everything that looks like plastic or paper can go into the blue bin.")
-    elif category == "e-waste":
-        print("E-waste contains electronic parts that need special recycling.")
-    elif category == "dangerous e-waste":
-        print("Batteries can be dangerous if they are thrown into the wrong bin.")
-    elif category == "donate":
-        print("Reusing an item is often better than throwing it away.")
-    elif category == "ask adult":
-        print("Some items can be dangerous, so children should ask an adult first.")
+def get_difficulty_level(streak, wrong_count):
+    if streak >= 2:
+        return "hard"
+    elif wrong_count >= 2:
+        return "easy"
     else:
-        print("When unsure, it is better to ask than to guess.")
+        return "medium"
 
 
-def classify_known_item(item, data):
-    global blue_bin_count
-    global clean_first_count
-    global general_waste_count
-    global ewaste_count
-    global donate_count
-    global ask_adult_count
+def filter_questions_by_difficulty(question_bank, difficulty, used_questions):
+    available = []
 
-    category = data["category"]
-    reason = data["reason"]
-    tip = data["tip"]
+    for q in question_bank:
+        if q["difficulty"] == difficulty and q not in used_questions:
+            available.append(q)
 
-    if category == "blue bin":
-        dirty = ask_yes_no("Is there food, drink, oil or sauce on it?")
+    return available
 
-        if dirty:
-            clean_first_count += 1
-            show_decision(
-                "CLEAN IT FIRST",
-                "This item can usually be recycled, but dirty items can spoil other recyclables.",
-                "Rinse or wipe it clean, dry it, then place it in the blue recycling bin.",
-                8
-            )
-            give_fun_fact("clean first")
+
+def choose_adaptive_question(question_bank, used_questions, streak, wrong_count):
+    preferred_difficulty = get_difficulty_level(streak, wrong_count)
+
+    available = filter_questions_by_difficulty(
+        question_bank,
+        preferred_difficulty,
+        used_questions
+    )
+
+    if len(available) == 0:
+        available = [q for q in question_bank if q not in used_questions]
+
+    return random.choice(available)
+
+
+def get_confidence():
+    while True:
+        confidence = input(
+            "\nHow confident are you? "
+            "1 = unsure, 2 = fairly confident, 3 = very confident: "
+        ).strip()
+
+        if confidence in ["1", "2", "3"]:
+            return int(confidence)
         else:
-            blue_bin_count += 1
-            show_decision(
-                "BLUE RECYCLING BIN",
-                reason,
-                tip,
-                10
-            )
-            give_fun_fact("blue bin")
+            print("Please enter 1, 2 or 3.")
 
-    elif category == "clean first":
-        dirty = ask_yes_no("Is there food, drink, oil or sauce on it?")
 
-        if dirty:
-            clean_first_count += 1
-            show_decision(
-                "CLEAN IT FIRST",
-                reason,
-                tip,
-                8
-            )
-            give_fun_fact("clean first")
+def ask_question(q):
+    print("\nTopic:", q["topic"])
+    print("Difficulty:", q["difficulty"].upper())
+    print("\n" + q["question"])
+    print()
+
+    for option in q["options"]:
+        print(option)
+
+    confidence = get_confidence()
+    used_hint = False
+
+    while True:
+        answer = input("\nEnter A, B, C or D. Type H for hint: ").upper().strip()
+
+        if answer == "H":
+            if not used_hint:
+                print("\nHint:", q["hint"])
+                used_hint = True
+            else:
+                print("You have already used the hint for this question.")
+
+        elif answer in ["A", "B", "C", "D"]:
+            return answer, used_hint, confidence
+
         else:
-            blue_bin_count += 1
-            show_decision(
-                "BLUE RECYCLING BIN",
-                "This item is clean and can usually be recycled.",
-                "Place it in the blue recycling bin.",
-                10
-            )
-            give_fun_fact("blue bin")
-
-    elif category == "general waste":
-        general_waste_count += 1
-        show_decision(
-            "GENERAL WASTE",
-            reason,
-            tip,
-            7
-        )
-        give_fun_fact("general waste")
-
-    elif category == "e-waste":
-        ewaste_count += 1
-        show_decision(
-            "E-WASTE COLLECTION POINT",
-            reason,
-            tip,
-            10
-        )
-        give_fun_fact("e-waste")
-
-    elif category == "dangerous e-waste":
-        ewaste_count += 1
-        ask_adult_count += 1
-        show_decision(
-            "ASK AN ADULT - E-WASTE",
-            reason,
-            tip,
-            10
-        )
-        give_fun_fact("dangerous e-waste")
-
-    elif category == "donate":
-        can_reuse = ask_yes_no("Can someone still use it?")
-
-        if can_reuse:
-            donate_count += 1
-            show_decision(
-                "DONATE OR REUSE",
-                reason,
-                tip,
-                10
-            )
-            give_fun_fact("donate")
-        else:
-            general_waste_count += 1
-            show_decision(
-                "GENERAL WASTE",
-                "If it cannot be used anymore, it may need to be thrown away.",
-                "Throw it away carefully, or ask an adult if unsure.",
-                6
-            )
-            give_fun_fact("general waste")
-
-    elif category == "ask adult":
-        ask_adult_count += 1
-        show_decision(
-            "ASK AN ADULT",
-            reason,
-            tip,
-            9
-        )
-        give_fun_fact("ask adult")
+            print("Invalid input. Please enter A, B, C, D or H.")
 
 
-def classify_unknown_item(item):
-    global unknown_count
-    global blue_bin_count
-    global clean_first_count
-    global general_waste_count
-    global ewaste_count
-    global donate_count
-    global ask_adult_count
+def update_topic_stats(topic_stats, topic, is_correct):
+    if topic not in topic_stats:
+        topic_stats[topic] = {"correct": 0, "total": 0}
 
-    unknown_count += 1
+    topic_stats[topic]["total"] += 1
 
-    print("\nI do not recognise this item yet.")
-    print("I will ask a few simple questions.")
+    if is_correct:
+        topic_stats[topic]["correct"] += 1
 
-    electric = ask_yes_no("Does it need batteries, charging or electricity?")
-    if electric:
-        ewaste_count += 1
-        show_decision(
-            "PROBABLY E-WASTE",
-            "Items that need electricity or batteries should not go into the blue bin.",
-            "Ask an adult to bring it to an e-waste collection point.",
-            8
-        )
-        give_fun_fact("e-waste")
-        return
 
-    dangerous = ask_yes_no("Can it cut, burn, leak chemicals or hurt someone?")
-    if dangerous:
-        ask_adult_count += 1
-        show_decision(
-            "ASK AN ADULT",
-            "This item may be unsafe for a child to throw away alone.",
-            "Ask an adult how to dispose of it safely.",
-            8
-        )
-        give_fun_fact("ask adult")
-        return
+def update_difficulty_stats(difficulty_stats, difficulty, is_correct):
+    if difficulty not in difficulty_stats:
+        difficulty_stats[difficulty] = {"correct": 0, "total": 0}
 
-    reusable = ask_yes_no("Can someone still use it?")
-    if reusable:
-        donate_count += 1
-        show_decision(
-            "DONATE OR REUSE",
-            "If an item can still be used, reusing it may be better than throwing it away.",
-            "Donate it, give it to someone else, or reuse it.",
-            8
-        )
-        give_fun_fact("donate")
-        return
+    difficulty_stats[difficulty]["total"] += 1
 
-    dirty = ask_yes_no("Is there food, drink, oil or sauce on it?")
-    if dirty:
-        general_waste_count += 1
-        show_decision(
-            "GENERAL WASTE OR CLEAN FIRST",
-            "Dirty items can contaminate recyclables.",
-            "If it can be cleaned, clean and dry it first. If not, throw it into general waste.",
-            6
-        )
-        give_fun_fact("clean first")
-        return
+    if is_correct:
+        difficulty_stats[difficulty]["correct"] += 1
 
-    common_material = ask_yes_no("Is it clearly paper, plastic, metal or glass?")
-    if common_material:
-        blue_bin_count += 1
-        show_decision(
-            "POSSIBLY BLUE BIN",
-            "Items made mainly of clean paper, plastic, metal or glass may be recyclable.",
-            "If it is clean and dry, place it in the blue bin. If unsure, ask an adult.",
-            7
-        )
-        give_fun_fact("blue bin")
+
+def update_confidence_stats(confidence_stats, confidence, is_correct):
+    confidence_stats["total"] += 1
+
+    if confidence == 3 and is_correct:
+        confidence_stats["confident_correct"] += 1
+
+    elif confidence == 3 and not is_correct:
+        confidence_stats["confident_wrong"] += 1
+
+    elif confidence == 1 and is_correct:
+        confidence_stats["unsure_correct"] += 1
+
+    elif confidence == 1 and not is_correct:
+        confidence_stats["unsure_wrong"] += 1
+
+
+def print_percentage_report(stats_dictionary):
+    for key in stats_dictionary:
+        correct = stats_dictionary[key]["correct"]
+        total = stats_dictionary[key]["total"]
+        percentage = int((correct / total) * 100)
+
+        print("-", key + ":", str(percentage) + "%", "(" + str(correct) + "/" + str(total) + ")")
+
+
+def show_final_report(score, topic_stats, difficulty_stats, confidence_stats, total_questions):
+    print("\n" + "=" * 60)
+    print("FINAL PERFORMANCE REPORT")
+    print("=" * 60)
+
+    print("\nFinal Score:", score)
+    print("Questions Attempted:", total_questions)
+
+    print("\nTopic Performance:")
+    print_percentage_report(topic_stats)
+
+    print("\nDifficulty Performance:")
+    print_percentage_report(difficulty_stats)
+
+    print("\nConfidence Analysis:")
+    print("- Very confident and correct:", confidence_stats["confident_correct"])
+    print("- Very confident but incorrect:", confidence_stats["confident_wrong"])
+    print("- Unsure but correct:", confidence_stats["unsure_correct"])
+    print("- Unsure and incorrect:", confidence_stats["unsure_wrong"])
+
+    print("\nMetacognition Reflection:")
+
+    if confidence_stats["confident_wrong"] >= 2:
+        print("You were very confident but incorrect in some questions.")
+        print("This suggests that you should slow down, check assumptions and test your reasoning.")
+
+    elif confidence_stats["unsure_correct"] >= 2:
+        print("You answered some questions correctly even when unsure.")
+        print("This suggests that your reasoning may be stronger than your confidence.")
+
     else:
-        general_waste_count += 1
-        show_decision(
-            "GENERAL WASTE",
-            "The item does not clearly match common recycling groups.",
-            "Throw it into general waste, or ask an adult if unsure.",
-            5
-        )
-        give_fun_fact("general waste")
+        print("Your confidence and accuracy were reasonably aligned.")
 
+    print("\nOverall Reflection:")
 
-def show_final_report():
-    print_box("FINAL LEARNING REPORT")
+    max_score = total_questions * 3
 
-    print("Items checked:", items_checked)
-    print("Blue bin items:", blue_bin_count)
-    print("Clean-first items:", clean_first_count)
-    print("General waste items:", general_waste_count)
-    print("E-waste items:", ewaste_count)
-    print("Donate / reuse items:", donate_count)
-    print("Ask adult items:", ask_adult_count)
-    print("Unknown items handled:", unknown_count)
-    print("Final Eco Score:", eco_score)
-
-    print("\nWhat did you learn?")
-
-    if clean_first_count >= 2:
-        print("- Many recycling mistakes happen because items are dirty.")
-        print("- Clean and dry items are better for recycling.")
-    if ewaste_count >= 1:
-        print("- E-waste should not go into the blue recycling bin.")
-    if donate_count >= 1:
-        print("- Reusing or donating items can reduce waste.")
-    if ask_adult_count >= 1:
-        print("- Some items are unsafe and children should ask adults for help.")
-
-    if items_checked == 0:
-        print("- You did not check any items yet.")
-    elif eco_score >= 40:
-        print("- Great job! You made many thoughtful recycling decisions.")
+    if score >= max_score * 0.8:
+        print("Excellent performance. You showed strong STEM reasoning and computational thinking.")
+    elif score >= max_score * 0.5:
+        print("Good attempt. You showed solid understanding, with room to improve in harder questions.")
     else:
-        print("- Keep practising. Recycling is easier when you learn the rules.")
+        print("Keep practising. Focus on reading questions carefully and using hints strategically.")
 
-    print("\nDesign Features Demonstrated:")
-    print("- Larger recycling knowledge database")
-    print("- Rule-based AI decision making")
-    print("- Simple child-friendly follow-up questions")
-    print("- Explanation engine")
-    print("- Eco scoring system")
-    print("- Safety warnings")
-    print("- Final learning analytics report")
 
 
 # ============================================================
-# Main Program
+# Main Game
 # ============================================================
 
-while True:
-    print_box("CHECK AN ITEM")
+def play_game():
+    while True:
+        print("\n" + "=" * 60)
+        print("WELCOME TO THINKCODE")
+        print("=" * 60)
+        print("This quiz tests Python, robotics, AI ethics, algorithms,")
+        print("engineering thinking, data science and 3D modelling.")
+        print("How many questions would you like?")
+        print("1. 10 Questions")
+        print("2. 20 Questions")
+        print("3. 30 Questions")
 
-    item = input("Type an item name, or type 'quit' to finish: ").lower().strip()
+        choice = input("Enter 1, 2 or 3: ").strip()
 
-    if item == "quit":
-        break
-
-    if item == "":
-        print("Please type an item name.")
-
-    else:
-        items_checked += 1
-
-        if item in items:
-            classify_known_item(item, items[item])
+        if choice == "1":
+            total_questions = 10
+            break
+        elif choice == "2":
+            total_questions = 20
+            break
+        elif choice == "3":
+            total_questions = 30
+            break
         else:
-            classify_unknown_item(item)
+            print("Please enter 1, 2 or 3.")
 
-show_final_report()
+    if total_questions > len(questions):
+        total_questions = len(questions)
+
+    score = 0
+    streak = 0
+    wrong_count = 0
+    used_questions = []
+
+    topic_stats = {}
+    difficulty_stats = {}
+
+    confidence_stats = {
+        "total": 0,
+        "confident_correct": 0,
+        "confident_wrong": 0,
+        "unsure_correct": 0,
+        "unsure_wrong": 0
+    }
+
+
+    print("\nYou chose " + str(total_questions) + " questions.")
+
+    print("\nRules:")
+    print("- You will answer " + str(total_questions) + " questions.")
+    print("- Correct answer: +3 points")
+    print("- Hint used: -1 point")
+    print("- Wrong answer: 0 points")
+    print("- Two correct answers in a row unlock harder questions.")
+    print("- Two wrong answers may move you to easier questions.")
+    print("- Before each answer, you will rate your confidence.")
+    print("- After each question, you will receive an explanation.")
+
+    input("\nPress Enter to begin...")
+
+    for question_number in range(1, total_questions + 1):
+        print_header(score, streak, question_number, total_questions)
+
+        q = choose_adaptive_question(questions, used_questions, streak, wrong_count)
+        used_questions.append(q)
+
+        user_answer, used_hint, confidence = ask_question(q)
+
+        is_correct = (user_answer == q["answer"])
+
+        if is_correct:
+            points = 3
+
+            if used_hint:
+                points -= 1
+
+            score += points
+            streak += 1
+            wrong_count = 0
+
+            print("\nCorrect! You earned", points, "points.")
+
+        else:
+            streak = 0
+            wrong_count += 1
+
+            print("\nIncorrect. The correct answer was", q["answer"] + ".")
+
+        print("\nExplanation:")
+        print(q["explanation"])
+
+        update_topic_stats(topic_stats, q["topic"], is_correct)
+        update_difficulty_stats(difficulty_stats, q["difficulty"], is_correct)
+        update_confidence_stats(confidence_stats, confidence, is_correct)
+
+        input("\nPress Enter to continue...")
+
+    show_final_report(
+        score,
+        topic_stats,
+        difficulty_stats,
+        confidence_stats,
+        total_questions
+    )
+
+
+# Start the game
+play_game()
